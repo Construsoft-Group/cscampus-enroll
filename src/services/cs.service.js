@@ -50,7 +50,7 @@ export const customerEnrollmentReq = async (req, res, next) => {
     const promoValue = optradio ?? "off";
     const newUser = {course_Id : course.courseId, firstname, lastname, company, activity, email, phone, position, promoValue};
     console.log(newUser);
-    var user = await pool.query(`SELECT * FROM customer_enrollment_request WHERE submitted_at BETWEEN "${newDateObj.toISOString()}" AND "${fecha_now.toISOString()}" AND email = "${newUser.email}"`);
+    var user = await pool.query('SELECT * FROM customer_enrollment_request WHERE submitted_at BETWEEN ? AND ? AND email = ?', [newDateObj.toISOString(), fecha_now.toISOString(), newUser.email]);
     console.log(user.length);
         
         if(user.length == 0)

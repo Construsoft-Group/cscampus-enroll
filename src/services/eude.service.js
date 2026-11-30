@@ -22,7 +22,7 @@ export const eudeEnrollmentReq = async (req, res, next) => {
             const promoValue = optradio ?? "off";
             const newUser = {firstname, lastname, company, email, phone, position, promoValue};
 
-            var user = await pool.query(`SELECT * FROM eude_request WHERE submitted_at BETWEEN "${newDateObj.toISOString()}" AND "${fecha_now.toISOString()}" AND email = "${newUser.email}"`); //consultamos si existen solicitudes recientes en la base de datos, mínimo 24 hrs.
+            var user = await pool.query('SELECT * FROM eude_request WHERE submitted_at BETWEEN ? AND ? AND email = ?', [newDateObj.toISOString(), fecha_now.toISOString(), newUser.email]); //consultamos si existen solicitudes recientes en la base de datos, mínimo 24 hrs.
             if(user.length == 0)
             {
                 await pool.query('INSERT INTO eude_request set ?', [newUser]);

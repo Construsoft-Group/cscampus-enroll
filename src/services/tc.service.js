@@ -22,7 +22,7 @@ export const newTcRecord = async (req, res, next) => {
             const promoValue = promo ?? "off";
             const newUser = {firstname, lastname, email, country, phone, company, company_category, company_activity, position, promoValue};
 
-            var user = await pool.query(`SELECT * FROM tc_request WHERE submitted_at BETWEEN "${newDateObj.toISOString()}" AND "${fecha_now.toISOString()}" AND email = "${newUser.email}"`); //consultamos si existen solicitudes recientes en la base de datos, mínimo 24 hrs.
+            var user = await pool.query('SELECT * FROM tc_request WHERE submitted_at BETWEEN ? AND ? AND email = ?', [newDateObj.toISOString(), fecha_now.toISOString(), newUser.email]); //consultamos si existen solicitudes recientes en la base de datos, mínimo 24 hrs.
             if(user.length == 0)
             {
                 await pool.query('INSERT INTO tc_request set ?', [newUser]);
