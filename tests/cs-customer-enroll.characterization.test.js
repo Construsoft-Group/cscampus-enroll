@@ -71,7 +71,6 @@ describe('formcs.js course dropdown', () => {
       'Componentes Personalizados en Tekla Structures',
       'Editor de cuadros en Tekla Structures',
       'Gestión de la numeración de Tekla Structures',
-      'Macros de Construsoft para Tekla Structures',
       'CDE | Gestión y coordinación de proyectos BIM con Trimble Connect',
       'Optimización de flujos BIM con Trimble Connect'
     ]);

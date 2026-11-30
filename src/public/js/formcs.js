@@ -73,7 +73,6 @@ $(document).ready(function () {
         "4": "Componentes Personalizados en Tekla Structures",
         "5": "Editor de cuadros en Tekla Structures",
         "6": "Gestión de la numeración de Tekla Structures",
-        "7": "Macros de Construsoft para Tekla Structures",
         "8": "CDE | Gestión y coordinación de proyectos BIM con Trimble Connect",
         "9": "Optimización de flujos BIM con Trimble Connect"
     }
