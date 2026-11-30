@@ -2,12 +2,22 @@
 import { jest } from '@jest/globals';
 
 // ✅ Mock modules before importing app
+jest.unstable_mockModule('node-cron', () => ({
+  default: { schedule: jest.fn() }
+}));
+
 jest.unstable_mockModule('../src/config/moodle.js', () => ({
   extendEnrollment: jest.fn(),
   addUserToMoodleGroup: jest.fn(),
   createMoodleUser: jest.fn(),
   enrollMoodleuser: jest.fn(),
-  queryMoodleUser: jest.fn()
+  queryMoodleUser: jest.fn(),
+  isUserInCourseAnyStatus: jest.fn(),
+  getCourseInfoById: jest.fn(),
+  getCourseNameById: jest.fn(),
+  getCourseGroups: jest.fn(),
+  getHotmartGroupId: jest.fn(),
+  getUserGroupNamesInCourse: jest.fn()
 }));
 
 jest.unstable_mockModule('../src/database.js', () => ({
