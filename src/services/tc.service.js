@@ -162,7 +162,7 @@ export const newTcRecord = async (req, res, next) => {
                   
                   res.render('forms/form_response', dataResponse);
 
-                res.redirect('/tc/success');
+                //res.redirect('/tc/success');
             }else{
                 console.log("Debes esperar al menos 24 horas para enviar una nueva solicitud");
 
@@ -177,7 +177,7 @@ export const newTcRecord = async (req, res, next) => {
                   };
                   
                   res.render('forms/form_response', dataResponse);
-                res.redirect('/tc/not-success');
+                //res.redirect('/tc/not-success');
             }
         });
 }
