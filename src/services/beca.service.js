@@ -211,7 +211,7 @@ export const enroller = async () => {
             //console.log(addToGroup);
             var insertEnrollDb = await pool.query('INSERT INTO all_enrollments set ?', [newEnrollment]);
             //console.log(insertEnrollDb);
-            var updateReqDb = await pool.query(`UPDATE beca_request SET status = "enrolled" WHERE id_ext="${userjd[0].id_ext}"`);
+            var updateReqDb = await pool.query('UPDATE beca_request SET status = "enrolled" WHERE id_ext = ?', [userjd[0].id_ext]);
             sendEnrollNotification(mUser, iC, 'beca_mail_enrolled.ejs');
             return "usuario matriculado " + mUser.email;
         }
@@ -230,7 +230,7 @@ export const enroller = async () => {
           var addToGroup = await addUserToMoodleGroup(newUserRes[0].id, iG.groupId);
           var insertuserDb = await pool.query('INSERT INTO all_users set ?', [mUser]);
           var insertEnrollDb = await pool.query('INSERT INTO all_enrollments set ?', [newEnrollment]);
-          var updateReqDb = await pool.query(`UPDATE beca_request SET status = "created + enrolled" WHERE email="${mUser.email}"`);
+          var updateReqDb = await pool.query('UPDATE beca_request SET status = "created + enrolled" WHERE email = ?', [mUser.email]);
 
           //Se comenta esta parte hasta resolver problema con Sharepoint
           var spAccessToken = await getSpAccessToken();
