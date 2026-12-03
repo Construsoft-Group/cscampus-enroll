@@ -1,5 +1,6 @@
 import swaggerUi from 'swagger-ui-express';
-import YAML from 'yamljs';
+import { readFileSync } from 'fs';
+import YAML from 'yaml';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 
@@ -7,7 +8,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 // Cargar el archivo YAML de Swagger
-const swaggerDocument = YAML.load(join(__dirname, 'swagger.yaml'));
+const swaggerDocument = YAML.parse(readFileSync(join(__dirname, 'swagger.yaml'), 'utf8'));
 
 // Configuración personalizada para Swagger UI
 const swaggerOptions = {
@@ -58,7 +59,7 @@ export const setupSwagger = (app) => {
   // Endpoint para obtener la especificación en YAML
   app.get('/api-docs.yaml', (req, res) => {
     res.type('text/yaml');
-    res.send(YAML.stringify(swaggerDocument, 4));
+    res.send(YAML.stringify(swaggerDocument, { indent: 4 }));
   });
   
   console.log('📚 Swagger documentation available at: /api-docs');
