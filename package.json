@@ -2,7 +2,7 @@
   "name": "enrol_management",
   "version": "1.0.0",
   "engines": {
-    "node": "18.x"
+    "node": "24.x"
   },
   "description": "This application allow us to set customized flows to create and enroll users in moodle",
   "main": "app.js",
@@ -15,26 +15,21 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "axios": "^1.2.1",
-    "dotenv": "^16.0.3",
-    "ejs": "^3.1.8",
-    "express": "^4.18.2",
+    "axios": "^1.22.0",
+    "dotenv": "^16.6.1",
+    "ejs": "^3.1.10",
+    "express": "^4.22.3",
     "express-ejs-layouts": "^2.5.1",
-    "express-layouts": "^1.0.0",
-    "form-data": "^4.0.0",
     "formidable": "^2.1.1",
-    "mime-types": "^3.0.1",
-    "mysql": "^2.18.1",
-    "mysql2": "^3.15.0",
-    "node-cron": "^3.0.0",
-    "node-fetch": "^3.3.0",
-    "nodemailer": "^6.9.1",
+    "mime-types": "^3.0.2",
+    "mysql2": "^3.26.1",
+    "node-cron": "^4.6.0",
     "swagger-ui-express": "^5.0.1",
-    "yamljs": "^0.3.0"
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
-    "jest": "^29.0.0",
-    "nodemon": "^2.0.20",
-    "supertest": "^6.3.3"
+    "jest": "^30.5.2",
+    "nodemon": "^3.1.14",
+    "supertest": "^7.3.2"
   }
 }
