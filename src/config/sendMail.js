@@ -164,10 +164,7 @@ export function sendInternalEmail(newUser, formName) {
         return {
             to: [
                 'marketing-es@construsoft.com',
-                'camilo.rocha@construsoft.com',
-                'juan.diaz@construsoft.com',
-                'samantha.Nieto@construsoft.com',
-                'felipe.chavez@construsoft.com',
+                'paula.matamoros@construsoft.com',
             ],
             subject: `Formulario ${formName}`,
             html: `<h1>Nuevo Registro del formulario ${escapeHtml(formName)}</h1>\n<ul>\n${fields.join('\n')}\n</ul>`,
